@@ -2,9 +2,7 @@
 
 Thanks for taking the time to either report a bug or suggest somethings cool! But before you do, please consider using the templates below to help me capture the information I need. 
 
-# Issues
-
-Bugs happen, and they can be frustrating, to help me reproduce and fix the issue as quickly as possible use the template below.
+# Issues Template
 
 ```md
 **Describe the bug**
@@ -36,9 +34,7 @@ If applicable, add screenshots to help explain your problem.
 Add any other context about the problem here.
 ```
 
-# Feature Requests
-
-I love hearing ideas to improve this project! to help me understand what you want and any issues it may fix use the template below.
+# Feature Requests Template
 
 ```md
 **Is your feature request related to a problem? Please describe.**
