@@ -44,18 +44,3 @@ The following dependencies are required when using ReportForge:
 - [ChromeDP chromdp](https://github.com/chromedp/chromedp)
 
 For dependency licencing information please click [here](https://github.com/itz-d0dgy-2nd/ReportForge/wiki/Licencing)  
-
-# Logging an Issue
-
-What to include in your issue and or sub-issue:
-
-```MD
-- [ ] Your environment details:
-  - [ ] Operating system
-  - [ ] Go version
-  - [ ] Go dependencies
-- [ ] Description of the error
-- [ ] Reproduction Steps
-- [ ] Error message
-- [ ] Error screenshots
-```
