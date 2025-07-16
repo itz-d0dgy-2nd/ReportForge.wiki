@@ -16,6 +16,22 @@ ReportForge supports dynamic string replacement using special tokens. When these
 | !TargetAsset0 | Populates the token with the TargetAsset0 value in the frontmatter.json |
 | !TargetAsset1 | Populates the token with the TargetAsset1 value in the frontmatter.json | 
 
+However, if additional tokens are needed this functionality can be easily extended by modifying the `process_markdown.go` file by including additional `strings.Contains()` conditionals. The following checks reflect the table above:
+
+```go
+if strings.Contains(processedMD, "!Client") {
+    processedMD = strings.ReplaceAll(processedMD, "!Client", frontmatter.Client)
+}
+
+if strings.Contains(processedMD, "!TargetAsset0") {
+    processedMD = strings.ReplaceAll(processedMD, "!TargetAsset0", frontmatter.TargetInformation["TargetAsset0"])
+}
+
+if strings.Contains(processedMD, "!TargetAsset1") {
+    processedMD = strings.ReplaceAll(processedMD, "!TargetAsset1", frontmatter.TargetInformation["TargetAsset1"])
+}
+```
+
 # Markdown Examples
 
 ~~~MD
