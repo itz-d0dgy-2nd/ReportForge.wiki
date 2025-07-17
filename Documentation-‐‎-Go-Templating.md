@@ -19,15 +19,11 @@ type Report struct {
 
 This allows you to use control and comparator logic to conditionally render content based on a given field. These actions enable dynamic content generation, making templates more flexible and reusable. In Go's `text/template`, a field refers to a value you access from a Go data structure or a variable defined in the template while rendering a template. 
 
-How to use dot notation:
-
-You can use the `{{ .Field }}` or `{{ .Field.SubField }}` syntax, where:
+You can use the `{{ .Field }}` or `{{ .Field.SubField }}` syntax, to use dot notation, where:
  - `.Field` is the Go data structure you want to access
  - `.Field.SubField` is the the nested field within that go data structure
 
-How to declare Variables:
-
-You use the `{{ $var := value }}` syntax, where:
+You use the `{{ $var := value }}` syntax, to declare Variables, where:
  - `$var` is the variable name .
  - `:=` declares and assigns the variable.
  - `value` can be a field accessed using dot notation, a string, a number, or the result of a function.
