@@ -1,10 +1,10 @@
-# GoLang Templating
+# Go Templating
 
 > [!IMPORTANT]
 > The following examples do not depict all of the ways the Control Logic can be used.  
 > If you would like to update this please feel free to make a PR.  
 
-This project uses the GoLang’s standard `text/template` library for interacting with the `Report{}` struct:
+This project uses the Go’s standard `text/template` library for interacting with the `Report{}` struct:
 
 ```Go
 type Report struct {
@@ -17,7 +17,22 @@ type Report struct {
 }
 ```
 
-This allows you to use control and comparator logic to conditionally render content based on a given field. These actions enable dynamic content generation, making templates more flexible and reusable. In Go's text/template, a field refers to a value you access from a Go data structure while rendering a template. You can access a field using dot notation, like `{{ .Field }}` or `{{ .Field.SubField }}`. This syntax is used to navigate through the data passed into the template and retrieve the associated values. For specific examples used within ReportForge please go to:
+This allows you to use control and comparator logic to conditionally render content based on a given field. These actions enable dynamic content generation, making templates more flexible and reusable. In Go's `text/template`, a field refers to a value you access from a Go data structure or a variable defined in the template while rendering a template. 
+
+How to use dot notation:
+
+You can use the `{{ .Field }}` or `{{ .Field.SubField }}` syntax, where:
+ - `.Field` is the Go data structure you want to access
+ - `.Field.SubField` is the the nested field within that go data structure
+
+How to declare Variables:
+
+You use the `{{ $var := value }}` syntax, where:
+ - `$var` is the variable name .
+ - `:=` declares and assigns the variable.
+ - `value` can be a field accessed using dot notation, a string, a number, or the result of a function.
+
+This syntax is used to navigate through the data passed into the template and retrieve the associated values. For specific examples used within the current ReportForge template please go to:
 
 - [Frontmatter Breakdown](#Frontmatter-Breakdown)
 - [Severity Breakdown](#Severity-Breakdown)
@@ -26,7 +41,7 @@ This allows you to use control and comparator logic to conditionally render cont
 - [Suggestions Breakdown](#Suggestions-Breakdown)
 - [Appendices Breakdown](#Appendices-Breakdown)
 
-Otherwise The following table depict some of the control and comparator logic available using the dot notation:
+Additionally, the following table depicts some of the control and comparator logic available using the dot notation:
 
 | Template Syntax Control Logic | Description |
 | ----- | ----- |
@@ -54,19 +69,74 @@ Otherwise The following table depict some of the control and comparator logic av
 
 # Frontmatter Breakdown
 
-<strong> GoLang Frontmatter Structs </strong>
+The `frontmatter.yml` file contains all required frontmatter for the report, including:
+
+- Client details
+- Target information (with custom tokens usable throughout the report  - explained [here](https://github.com/itz-d0dgy-2nd/ReportForge/wiki/Documentation-%E2%80%90%E2%80%8E-Markdown))
+- Document information
+- Stakeholder information
+
+This file populates the `frontmatterYML` struct, shown later in this document. The struct’s fields can be accessed within the template to dynamically insert relevant data.
+
+<strong> Frontmatter YML </strong>
+
+```YML
+Client: Google
+TargetInformation:
+  TargetName: Google Search
+  TargetTest: Multiple Assessment
+  TargetAsset0: google.com
+  TargetAsset1: Google APK
+DocumentInformation:
+- DocumentCurrent: false
+  DocumentMetadata:
+    DocumentStatus: Draft
+    DocumentVersion: '0.1'
+    DocumentDate: '2025-01-01'
+    DocumentStage: Initial findings
+    DocumentContributor: Jack Moran
+- DocumentCurrent: false
+  DocumentMetadata:
+    DocumentStatus: Draft
+    DocumentVersion: '0.2'
+    DocumentDate: '2025-01-02'
+    DocumentStage: QA - Technical
+    DocumentContributor: Ben Miles
+- DocumentCurrent: false
+  DocumentMetadata:
+    DocumentStatus: Draft
+    DocumentVersion: '0.3'
+    DocumentDate: '2025-01-03'
+    DocumentStage: QA - Grammar
+    DocumentContributor: Elf Eldridge
+- DocumentCurrent: true
+  DocumentMetadata:
+    DocumentStatus: Release
+    DocumentVersion: '1.0'
+    DocumentDate: '2025-01-04'
+    DocumentStage: QA - Final
+    DocumentContributor: TC
+StakeholderInformation:
+- StakeholderName: Bob
+  StakeholderRole: CISO
+  StakeholderCompany: Secrets Inc
+- StakeholderName: Alice
+  StakeholderRole: Project Manager
+  StakeholderCompany: Secrets? Inc
+```
+
+<strong> Frontmatter Structs </strong>
 
 ```GO
 type FrontmatterJSON struct {
-  Title                  string             `json:"title"`
-  Client                 string             `json:"client"`
-  TargetInformation      map[string]string  `json:"target_information"`
-  DocumentInformation    []map[string]any   `json:"document_information"`
-  StakeholderInformation []map[string]any   `json:"stakeholder_information"`
+	Client                 string            `yaml:"Client"`
+	TargetInformation      map[string]string `yaml:"TargetInformation"`
+	DocumentInformation    []map[string]any  `yaml:"DocumentInformation"`
+	StakeholderInformation []map[string]any  `yaml:"StakeholderInformation"`
 }
 ```
 
-<strong> GoLang Frontmatter Template Fields </strong>
+<strong> Frontmatter Template Fields </strong>
 
 | Field | Requirements |
 | --- | ----- | 
@@ -78,12 +148,6 @@ type FrontmatterJSON struct {
 
 | SubField | Requirements |
 | --- | ----- | 
-| `{{ .StakeholderName }}` | `{{ range .Frontmatter.StakeholderInformation }}` |
-| `{{ .StakeholderRole }}` | `{{ range .Frontmatter.StakeholderInformation }}` |
-| `{{ .StakeholderCompany }}` | `{{ range .Frontmatter.StakeholderInformation }}` |
-
-| SubField | Requirements |
-| --- | ----- | 
 | `{{ .DocumentCurrent}}` | `{{ range .Frontmatter.DocumentInformation }}` |
 | `{{ .DocumentMetadata.DocumentStatus }}` | `{{ range .Frontmatter.DocumentInformation }}` |
 | `{{ .DocumentMetadata.DocumentVersion }}` | `{{ range .Frontmatter.DocumentInformation }}` |
@@ -91,7 +155,13 @@ type FrontmatterJSON struct {
 | `{{ .DocumentMetadata.DocumentStage }}` | `{{ range .Frontmatter.DocumentInformation }}` |
 | `{{ .DocumentMetadata.DocumentContributor }}` | `{{ range .Frontmatter.DocumentInformation }}` |
 
-<strong> GoLang Frontmatter Template Implementation Example </strong>
+| SubField | Requirements |
+| --- | ----- | 
+| `{{ .StakeholderName }}` | `{{ range .Frontmatter.StakeholderInformation }}` |
+| `{{ .StakeholderRole }}` | `{{ range .Frontmatter.StakeholderInformation }}` |
+| `{{ .StakeholderCompany }}` | `{{ range .Frontmatter.StakeholderInformation }}` |
+
+<strong> Frontmatter Template Implementation Example </strong>
 
 ```HTML
 {{ if .Frontmatter }}
@@ -135,7 +205,7 @@ type FrontmatterJSON struct {
 
 # Severity Breakdown
 
-<strong> GoLang Severity Structs </strong>
+<strong> Severity Structs </strong>
 
 ```GO
 type SeverityMatrix struct {
@@ -144,7 +214,7 @@ type SeverityMatrix struct {
 }
 ```
 
-<strong> GoLang Severity Template Fields </strong>
+<strong> Severity Template Fields </strong>
 
 > [!NOTE]
 > {{ .Severity }} is a slice of slices
@@ -162,7 +232,7 @@ type SeverityMatrix struct {
 | `{{ if eq $impact 4 }}` | `{{ range $impact, $intersections := .Severity }}` |
 | `{{ $intersection }}` | `{{ range $likelihood, $intersection := $intersections }}` |
 
-<strong> GoLang Severity Template Implementation Example </strong>
+<strong> Severity Template Implementation Example </strong>
 
 ```HTML
 {{ if .Severity }}
@@ -205,7 +275,7 @@ type SeverityMatrix struct {
 
 # Report Summaries Breakdown
 
-<strong> GoLang Report Summaries Structs </strong>
+<strong> Report Summaries Structs </strong>
 
 ```GO
 type Markdown struct {
@@ -222,7 +292,7 @@ type MarkdownYML struct {
 }
 ```
 
-<strong> GoLang Report Summaries Fields </strong>
+<strong> Report Summaries Fields </strong>
 
 | Fields | Requirements |
 | --- | ----- | 
@@ -232,7 +302,7 @@ type MarkdownYML struct {
 | `{{ .Headers }}` | `{{ range .ReportSummaries }}` |
 | `{{ .Body }}` | `{{ range .ReportSummaries }}` | 
 
-<strong> GoLang Report Summaries Template Implementation Example </strong> 
+<strong> Report Summaries Template Implementation Example </strong> 
 
 ```HTML
 {{ if .ReportSummaries }}
@@ -260,7 +330,7 @@ type MarkdownYML struct {
 
 # Findings Breakdown
 
-<strong> GoLang Findings Structs </strong>
+<strong> Findings Structs </strong>
 
 ```GO
 type Markdown struct {
@@ -284,7 +354,7 @@ type MarkdownYML struct {
 }
 ```
 
-<strong> GoLang Findings Fields </strong>
+<strong> Findings Fields </strong>
 
 | Fields | Requirements |
 | --- | ----- | 
@@ -294,7 +364,7 @@ type MarkdownYML struct {
 | `{{ .Headers }}` | `{{ range .Findings }}` |
 | `{{ .Body }}` | `{{ range .Findings }}` | 
 
-<strong> GoLang Findings Template Implementation Example </strong>
+<strong> Findings Template Implementation Example </strong>
 
 ```HTML
 {{ if .Findings }}
@@ -342,7 +412,7 @@ type MarkdownYML struct {
 
 # Suggestions Breakdown
 
-<strong> GoLang Suggestions Structs </strong>
+<strong> Suggestions Structs </strong>
 
 ```GO
 type Markdown struct {
@@ -363,7 +433,7 @@ type MarkdownYML struct {
 }
 ```
 
-<strong> GoLang Suggestions Fields </strong>
+<strong> Suggestions Fields </strong>
 
 | Fields | Requirements |
 | --- | ----- | 
@@ -373,7 +443,7 @@ type MarkdownYML struct {
 | `{{ .Headers }}` | `{{ range .Suggestions }}` |
 | `{{ .Body }}` | `{{ range .Suggestions }}` | 
 
-<strong> GoLang Suggestions Template Implementation Example </strong>
+<strong> Suggestions Template Implementation Example </strong>
 
 ```HTML
 {{ if .Suggestions }}
@@ -398,7 +468,7 @@ type MarkdownYML struct {
 
 # Appendices Breakdown
 
-<strong> GoLang Appendicies Structs </strong>
+<strong> Appendicies Structs </strong>
 
 ```GO
 type Markdown struct {
@@ -418,7 +488,7 @@ type MarkdownYML struct {
 }
 ```
 
-<strong> GoLang Appendicies Fields </strong>
+<strong> Appendicies Fields </strong>
 
 | Fields | Requirements |
 | --- | ----- | 
@@ -428,7 +498,7 @@ type MarkdownYML struct {
 | `{{ .Headers }}` | `{{ range .Appendices }}` |
 | `{{ .Body }}` | `{{ range .Appendices }}` | 
 
-<strong> GoLang Appendicies Template Implementation Example </strong>
+<strong> Appendicies Template Implementation Example </strong>
 
 ```HTML
 {{ if .Appendices }}

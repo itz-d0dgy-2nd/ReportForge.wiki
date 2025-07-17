@@ -88,7 +88,7 @@ print("Hello World")
 ```
 
 ```go
-// This is a golang code block
+// This is a Go code block
 fmt.Println("Hello World")
 ```
 
