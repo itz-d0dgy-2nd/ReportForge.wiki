@@ -1,4 +1,4 @@
-# Go Templating
+# HTML Template
 
 > [!IMPORTANT]
 > The following examples do not depict all of the ways the Control Logic can be used.  
@@ -65,7 +65,7 @@ Additionally, the following table depicts some of the control and comparator log
 
 # Frontmatter Breakdown
 
-The `frontmatter.yml` file contains all required frontmatter for the report, including:
+The `front_matter.yml` file contains all required information for ReportForge to populate the front page, document information, and document statekolders in the report, including:
 
 - Client details
 - Target information (with custom tokens usable throughout the report  - explained [here](https://github.com/itz-d0dgy-2nd/ReportForge/wiki/Documentation-%E2%80%90%E2%80%8E-Markdown))
@@ -74,7 +74,7 @@ The `frontmatter.yml` file contains all required frontmatter for the report, inc
 
 This file populates the `frontmatterYML` struct, shown later in this document. The struct’s fields can be accessed within the template to dynamically insert relevant data.
 
-<strong> Frontmatter YML </strong>
+<strong> Frontmatter Yaml </strong>
 
 ```YML
 Client: Google
@@ -124,11 +124,14 @@ StakeholderInformation:
 <strong> Frontmatter Structs </strong>
 
 ```GO
-type FrontmatterJSON struct {
-	Client                 string            `yaml:"Client"`
-	TargetInformation      map[string]string `yaml:"TargetInformation"`
-	DocumentInformation    []map[string]any  `yaml:"DocumentInformation"`
-	StakeholderInformation []map[string]any  `yaml:"StakeholderInformation"`
+type FrontmatterYML struct {
+	Client            string            `yaml:"Client"`
+	TargetInformation map[string]string `yaml:"TargetInformation"`
+	DocumentInformation []struct {
+		DocumentCurrent  bool              `yaml:"DocumentCurrent"`
+		DocumentMetadata map[string]string `yaml:"DocumentMetadata"`
+	} `yaml:"DocumentInformation"`
+	StakeholderInformation []map[string]any `yaml:"StakeholderInformation"`
 }
 ```
 
@@ -199,72 +202,102 @@ type FrontmatterJSON struct {
 {{ end }}
 ```
 
-# Severity Breakdown
+# Severity Assessment Breakdown
 
-<strong> Severity Structs </strong>
+The `severity_assessment.yml` file contains all required information for ReportForge to conduct a severity assessment for each finding in the report, including:
+
+- Impacts
+- Likelihoods
+- Matrix
+- CalculatedMatrix
+
+This file populates the `SeverityAssessmentYML` struct, shown later in this document. The struct’s fields can be accessed within the template to dynamically insert relevant data.
+
+<strong> SeverityAssement Yaml </strong>
+
+```YML
+Impacts:
+  0: Severe
+  1: Significant
+  2: Moderate
+  3: Minor
+  4: Minimal
+
+Likelihoods:
+  0: Almost Never
+  1: Possible but Unlikely
+  2: Possible
+  3: Highly Probable
+  4: Almost Certain
+
+Matrix:
+  - ["", "", "", "", ""]
+  - ["", "", "", "", ""]
+  - ["", "", "", "", ""]
+  - ["", "", "", "", ""]
+  - ["", "", "", "", ""]
+
+CalculatedMatrix:
+ - ["High", "High", "Critical", "Critical", "Critical"]
+ - ["medium", "High", "High", "High", "Critical"]
+ - ["medium", "medium", "medium", "High", "High"]
+ - ["Low", "medium", "medium", "medium", "High"]
+ - ["Low", "Low", "medium", "medium", "medium"]
+```
+
+<strong> SeverityAssement Structs </strong>
 
 ```GO
-type SeverityMatrix struct {
-  //SNIP
-  Matrix      [5][5]string
+type SeverityAssessmentYML struct {
+	Impacts          map[int]string `yaml:"Impacts"`
+	Likelihoods      map[int]string `yaml:"Likelihoods"`
+	Matrix           [5][5]string   `yaml:"Matrix"`
+	CalculatedMatrix [5][5]string   `yaml:"CalculatedMatrix"`
 }
 ```
 
-<strong> Severity Template Fields </strong>
-
-> [!NOTE]
-> {{ .Severity }} is a slice of slices
-> - $impact represents an impact level
-> - $likelihood represents a likelihood level
-> - $intersection represents a severity calculated by the intersection of $impact and $likelihood
+<strong> SeverityAssement Template Fields </strong>
 
 | Fields | Requirements |
 | --- | ----- | 
 | `{{ .Severity }}` | None | 
-| `{{ if eq $impact 0 }}` | `{{ range $impact, $intersections := .Severity }}` |
-| `{{ if eq $impact 1 }}` | `{{ range $impact, $intersections := .Severity }}` |
-| `{{ if eq $impact 2 }}` | `{{ range $impact, $intersections := .Severity }}` |
-| `{{ if eq $impact 3 }}` | `{{ range $impact, $intersections := .Severity }}` |
-| `{{ if eq $impact 4 }}` | `{{ range $impact, $intersections := .Severity }}` |
-| `{{ $intersection }}` | `{{ range $likelihood, $intersection := $intersections }}` |
+| `{{ .Severity.Impacts }}` | `{{ range $key, $value := .Severity.Impacts }}` | 
+| `{{ .Severity.Likelihoods }}` | `{{ range $key, $value := .Severity.Likelihoods }}` | 
+| `{{ .Severity.Matrix }}` | `{{ range $key, $value := .Severity.Matrix }}` | 
+| `{{ .Severity.CalculatedMatrix }}` | `{{ range $key, $value := .Severity.CalculatedMatrix }}` | 
 
-<strong> Severity Template Implementation Example </strong>
+<strong> SeverityAssement Template Implementation Example </strong>
 
 ```HTML
 {{ if .Severity }}
-  <section id="findings-assessment" class="findings-section-assessment">
+<section id="severity-assessment" class="severity-section-assessment">
     <h1>Findings Assessment</h1> 
     <table>
-      <thead>
-        <tr>
-          <th></th>
-          <th>Almost Never</th>
-          <th>Possible but Unlikely</th>
-          <th>Possible</th>
-          <th>Highly Probable</th>
-          <th>Almost Certain</th>
-        </tr>
-      </thead>
-      <tbody>
-        {{range $impact, $intersections := .Severity}}
-        <tr>
-          <th>
-          {{if eq $impact 0}}Severe
-          {{else if eq $impact 1}}Significant
-          {{else if eq $impact 2}}Moderate
-          {{else if eq $impact 3}}Minor
-          {{else if eq $impact 4}}Minimal
-          {{end}}
-          </th>
-          {{ range $likelihood, $intersection := $intersections }}
-            <td id="severity-{{$impact}}-{{$likelihood}}">{{$intersection}}</td>
-          {{end}}
-        </tr>
-        {{end}}
-      </tbody>
+        <thead>
+            <tr>
+                <th></th>
+                {{ range $key, $value := .Severity.Likelihoods }}
+                <th>
+                    {{ $value }}
+                </th>
+                {{ end }}
+            </tr>
+        </thead>
+        <tbody>
+            {{ range $impact, $intersections := .Severity.Matrix }}
+            <tr>
+                <th>
+                    {{index $.Severity.Impacts $impact }}
+                </th>
+                {{ range $likelihood, $intersection := $intersections }}
+                <td id="severity-{{$impact}}-{{$likelihood}}">{{ $intersection }}</td>
+                {{ end }}
+            </tr>
+            {{ end }}
+        </tbody>
     </table>
     <div class="page-break"></div>
-  </section>
+</section>
 {{ end }}
 ```
 </details>
