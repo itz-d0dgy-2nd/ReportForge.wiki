@@ -31,10 +31,10 @@ ReportForge is an attempt to develop a high-performance report generation tool b
 
     //////
     // Build Flags:
-    //  -ldflags="-s -w": Removes debug info (-s) and symbol tables (-w).
-    //  -trimpath: Strips file path info for reproducible builds.
-    //  -a: Forces rebuilding all packages, ensuring a clean binary.
-    //  -CGO_ENABLED=0: Already used, but worth repeating — it ensures a static binary.
+    //  -ldflags="-s -w": Removes debug info (-s) and symbol tables (-w),
+    //  -trimpath: Strips file paths,
+    //  -a: Ensures a clean binary,
+    //  -CGO_ENABLED=0: Ensures a static binary.
     //////
    
     git clone https://github.com/itz-d0dgy-2nd/ReportForge.git
