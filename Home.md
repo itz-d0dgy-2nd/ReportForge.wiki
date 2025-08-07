@@ -16,7 +16,8 @@ ReportForge is an attempt to develop a high-performance report generation tool b
 # Running via Source Code
 
     sudo apt install chromium
-    git clone https://github.com/itz-d0dgy-2nd/ReportForge.git && cd ReportForge
+    git clone https://github.com/itz-d0dgy-2nd/ReportForge.git
+    cd ReportForge
     go mod init ReportForge
     go get gopkg.in/yaml.v3
     go get github.com/russross/blackfriday/
@@ -26,8 +27,27 @@ ReportForge is an attempt to develop a high-performance report generation tool b
     go get github.com/chromedp/chromedp
     go mod tidy 
 
+# Building from Source Code
+
+    //////
+    // Build Flags:
+    //  -ldflags="-s -w": Removes debug info (-s) and symbol tables (-w).
+    //  -trimpath: Strips file path info for reproducible builds.
+    //  -a: Forces rebuilding all packages, ensuring a clean binary.
+    //  -CGO_ENABLED=0: Already used, but worth repeating — it ensures a static binary.
+    //////
+   
+    git clone https://github.com/itz-d0dgy-2nd/ReportForge.git
+    cd ReportForge
+    GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -C engine -a -trimpath -ldflags="-s -w" -o ../ReportForge
+    GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -C engine -a -trimpath -ldflags="-s -w" -o ../ReportForge.exe
+    upx --best --lzma ReportForge
+    upx --best --lzma ReportForge.exe
+
 # Generate a report    
-    go run Engine/main.go
+    From Source - go run Engine/main.go
+    From Binary (Linux/MacOS) - ./ReportForge
+    From Binary (Windows) - ReportForge.exe
 
 # Special Thanks
 
