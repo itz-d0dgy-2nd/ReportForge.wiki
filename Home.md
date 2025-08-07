@@ -41,14 +41,18 @@ ReportForge is an attempt to develop a high-performance report generation tool b
     git clone https://github.com/itz-d0dgy-2nd/ReportForge.git
     cd ReportForge
     GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -C engine -a -trimpath -ldflags="-s -w" -o ../amd64_linux_ReportForge
+    GOOS=darwin GOARCH=amd64 CGO_ENABLED=0 go build -C engine -a -trimpath -ldflags="-s -w" -o ../amd64_darwin_Repo
+rtForge
     GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -C engine -a -trimpath -ldflags="-s -w" -o ../amd64_windows_ReportForge.exe
-    upx --best --lzma ReportForge
-    upx --best --lzma ReportForge.exe
+    upx --best --lzma amd64_linux_ReportForge
+    upx --best --lzma amd64_darwin_ReportForge
+    upx --best --lzma amd64_windows_ReportForge
 
 # Generate a report    
     From Source - go run Engine/main.go
-    From Binary (Linux/MacOS) - ./ReportForge
-    From Binary (Windows) - ReportForge.exe
+    From Binary (Linux) - ./amd64_linux_ReportForge
+    From Binary (MacOS) - ./amd64_darwin_ReportForge
+    From Binary (Windows) - amd64_windows_ReportForge.exe
 
 # Special Thanks
 
