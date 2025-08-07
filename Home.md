@@ -15,7 +15,7 @@ ReportForge is an attempt to develop a high-performance report generation tool b
 
 # Running via Source Code
 
-    sudo apt install chromium
+    sudo pacman -S install chromium
     git clone https://github.com/itz-d0dgy-2nd/ReportForge.git
     cd ReportForge
     go mod init ReportForge
@@ -36,7 +36,8 @@ ReportForge is an attempt to develop a high-performance report generation tool b
     // -a: Forces a clean build by recompiling all packages,
     // -CGO_ENABLED=0: Disables CGO to create a fully static binary.
     //////
-   
+    
+    sudo pacman -S install chromium
     git clone https://github.com/itz-d0dgy-2nd/ReportForge.git
     cd ReportForge
     GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -C engine -a -trimpath -ldflags="-s -w" -o ../ReportForge
