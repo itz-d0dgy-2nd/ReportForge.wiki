@@ -1,10 +1,8 @@
-# Roadmap:
-
-## Improvements
+# Improvements
 - [ ] Improve Findings Table
 - [ ] Improve XLSX generation 
 
-## Implement
+# Implement
 - [ ] Footnotes
 - [ ] Better error handling in most if not all areas
   - [ ] File Handlers - What if the files dont exist? - Proposed format ("missing XYZ.XYZ file (%s/.) - please check that you have not deleted this document")
@@ -21,12 +19,12 @@
     - [ ] `process_config_markdown.go`
     - [ ] `process_severity`
 
-## Refactor
+# Refactor
 - [ ] Refactor HTML
 - [ ] Refactor CSS
 - [ ] Refactor GoLang
 - [ ] Refactor GoLang Templating
 
-## Stretch Goals:
+# Stretch Goals:
 - [ ] Improve the `report.html` output so that it could be used
 - [x] Create ReportForge binary
