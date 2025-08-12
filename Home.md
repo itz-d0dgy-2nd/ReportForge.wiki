@@ -35,8 +35,8 @@ You can generate a report in two ways, either by executing the source code or by
 
 ## Via source code
 
-    git clone https://github.com/itz-d0dgy-2nd/ReportForge --recurse && cd ReportForge
-    sudo pacman -S install chromium
+    git clone https://github.com/itz-d0dgy-2nd/ReportForge
+    cd ReportForge
     go mod init ReportForge
     go get gopkg.in/yaml.v3
     go get github.com/russross/blackfriday/
@@ -46,7 +46,9 @@ You can generate a report in two ways, either by executing the source code or by
     go get github.com/chromedp/chromedp
     go mod tidy 
     git clone https://github.com/itz-d0dgy-2nd/ReportForge-Template report
-    go run engine/main.go --dev
+    
+    sudo pacman -S install chromium
+    sudo apt -S install chromium
 
 ## Via binary
 
