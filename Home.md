@@ -45,7 +45,7 @@ You can generate a report in two ways, either by executing the source code or by
     go get github.com/chromedp/cdproto/page
     go get github.com/chromedp/chromedp
     go mod tidy 
-    git submodule update --init --recursive
+    git clone https://github.com/itz-d0dgy-2nd/ReportForge-Template report
     go run engine/main.go --dev
 
 ## Via binary
