@@ -45,6 +45,7 @@ You can generate a report in two ways, either by executing the source code or by
     go get github.com/chromedp/cdproto/page
     go get github.com/chromedp/chromedp
     go mod tidy 
+    git submodule update --init --recursive
     go run engine/main.go --dev
 
 ## Via binary
