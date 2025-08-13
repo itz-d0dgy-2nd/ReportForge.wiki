@@ -24,6 +24,14 @@ ReportForge is an attempt to develop a high-performance report generation tool b
     //////
     
     git clone https://github.com/itz-d0dgy-2nd/ReportForge.git --recurse && cd ReportForge
+    go mod init ReportForge
+    go get gopkg.in/yaml.v3
+    go get github.com/russross/blackfriday/
+    go get github.com/microcosm-cc/bluemonday
+    go get github.com/xuri/excelize/v2
+    go get github.com/chromedp/cdproto/page
+    go get github.com/chromedp/chromedp
+    go mod tidy 
     GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -C engine -a -trimpath -ldflags="-s -w" -o ../amd64_linux_ReportForge
     GOOS=darwin GOARCH=amd64 CGO_ENABLED=0 go build -C engine -a -trimpath -ldflags="-s -w" -o ../amd64_darwin_ReportForge
     GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -C engine -a -trimpath -ldflags="-s -w" -o ../amd64_windows_ReportForge.exe
