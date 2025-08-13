@@ -35,8 +35,7 @@ You can generate a report in two ways, either by executing the source code or by
 
 ## Via source code
 
-    git clone https://github.com/itz-d0dgy-2nd/ReportForge
-    cd ReportForge
+    git clone https://github.com/itz-d0dgy-2nd/ReportForge && cd ReportForge
     go mod init ReportForge
     go get gopkg.in/yaml.v3
     go get github.com/russross/blackfriday/
@@ -73,7 +72,13 @@ You can generate a report in two ways, either by executing the source code or by
     // Windows
     //////
     git clone https://github.com/itz-d0dgy-2nd/ReportForge-Template && cd ReportForge-Template
-    wget $(curl -s https://api.github.com/repos/itz-d0dgy-2nd/ReportForge/releases | grep "browser_download_url" | grep "windows" | head -n 1 | cut -d '"' -f 4)
+    Invoke-WebRequest -Uri (
+        Invoke-RestMethod -Uri "https://api.github.com/repos/itz-d0dgy-2nd/ReportForge/releases" |
+        ForEach-Object { $_.assets } |
+        ForEach-Object { $_ } |
+        Where-Object { $_.browser_download_url -like "*windows*" } |
+        Select-Object -First 1 -ExpandProperty browser_download_url
+    ) -OutFile "amd64_windows_ReportForge.exe"
     ./amd64_windows_ReportForge.exe
 
 # Special Thanks
