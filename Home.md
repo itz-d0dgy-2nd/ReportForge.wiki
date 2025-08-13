@@ -15,6 +15,10 @@ ReportForge is an attempt to develop a high-performance report generation tool b
 
 # Building from Source Code
 
+> [!WARNING]
+> Apparently when building on windows you need to omit  
+> `GOOS=XXX GOARCH=XXX CGO_ENABLED=XXX`
+
     //////
     // Build Flags:
     // -ldflags="-s -w": Strips symbol table, debug info (-s) and DWARF data (-w),
