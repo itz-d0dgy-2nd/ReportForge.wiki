@@ -39,7 +39,7 @@ ReportForge is an attempt to develop a high-performance report generation tool b
     GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -C engine -a -trimpath -ldflags="-s -w" -o ../amd64_linux_ReportForge
     GOOS=darwin GOARCH=amd64 CGO_ENABLED=0 go build -C engine -a -trimpath -ldflags="-s -w" -o ../amd64_darwin_ReportForge
     GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -C engine -a -trimpath -ldflags="-s -w" -o ../amd64_windows_ReportForge.exe
-    upx --best --lzma report/amd64_linux_ReportForge
+    upx --best --lzma amd64_linux_ReportForge
 
 # Generate a report
 
