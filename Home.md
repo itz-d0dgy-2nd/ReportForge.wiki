@@ -13,56 +13,11 @@ ReportForge is an attempt to develop a high-performance report generation tool b
 - **Export Options**: Export reports to various formats (PDF, Excel).
 - **User-Friendly**: Simple command-line interface for easy interaction, and GitHub worker as an added bonus!
 
-# Building from Source Code
+# Generating a report
 
-> [!WARNING]
-> Apparently when building on windows you need to omit  
-> `GOOS=XXX GOARCH=XXX CGO_ENABLED=XXX`
+There are two ways to generate a report: by running it from the source code or by using one of the precompiled binaries. The following sections explain each method in detail.
 
-    //////
-    // Build Flags:
-    // -ldflags="-s -w": Strips symbol table, debug info (-s) and DWARF data (-w),
-    // -trimpath: Strips file paths from the binary,
-    // -a: Forces a clean build by recompiling all packages,
-    // -CGO_ENABLED=0: Disables CGO to create a fully static binary.
-    //////
-    
-    git clone https://github.com/itz-d0dgy-2nd/ReportForge.git --recurse && cd ReportForge
-    go mod init ReportForge
-    go get gopkg.in/yaml.v3
-    go get github.com/russross/blackfriday/
-    go get github.com/microcosm-cc/bluemonday
-    go get github.com/xuri/excelize/v2
-    go get github.com/chromedp/cdproto/page
-    go get github.com/chromedp/chromedp
-    go mod tidy 
-    GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -C engine -a -trimpath -ldflags="-s -w" -o ../amd64_linux_ReportForge
-    GOOS=darwin GOARCH=amd64 CGO_ENABLED=0 go build -C engine -a -trimpath -ldflags="-s -w" -o ../amd64_darwin_ReportForge
-    GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -C engine -a -trimpath -ldflags="-s -w" -o ../amd64_windows_ReportForge.exe
-    upx --best --lzma amd64_linux_ReportForge
-
-# Generate a report
-
-You can generate a report in two ways, either by executing the source code or by using the compiled binary. The following sections provide a detailed breakdown of each method.
-
-## Via source code
-
-    git clone https://github.com/itz-d0dgy-2nd/ReportForge && cd ReportForge
-    go mod init ReportForge
-    go get gopkg.in/yaml.v3
-    go get github.com/russross/blackfriday/
-    go get github.com/microcosm-cc/bluemonday
-    go get github.com/xuri/excelize/v2
-    go get github.com/chromedp/cdproto/page
-    go get github.com/chromedp/chromedp
-    go mod tidy 
-    git clone https://github.com/itz-d0dgy-2nd/ReportForge-Template report
-    go run engine/main.go --developmentMode
-    
-    sudo pacman -S install chromium
-    sudo apt -S install chromium
-
-## Via binary
+### Precomipled Binaries
 
     //////
     // Linux
@@ -92,6 +47,49 @@ You can generate a report in two ways, either by executing the source code or by
         Select-Object -First 1 -ExpandProperty browser_download_url
     ) -OutFile "amd64_windows_ReportForge.exe"
     ./amd64_windows_ReportForge.exe
+
+### Running from source
+
+    git clone https://github.com/itz-d0dgy-2nd/ReportForge --recurse && cd ReportForge
+    go mod init ReportForge
+    go get gopkg.in/yaml.v3
+    go get github.com/russross/blackfriday/
+    go get github.com/microcosm-cc/bluemonday
+    go get github.com/xuri/excelize/v2
+    go get github.com/chromedp/cdproto/page
+    go get github.com/chromedp/chromedp
+    go mod tidy 
+    go run engine/main.go --developmentMode
+    
+
+# Building 
+> [!WARNING]
+> Apparently when building on windows you need to omit  
+> `GOOS=XXX GOARCH=XXX CGO_ENABLED=XXX`
+
+    //////
+    // Build Flags:
+    // -ldflags="-s -w": Strips symbol table, debug info (-s) and DWARF data (-w),
+    // -trimpath: Strips file paths from the binary,
+    // -a: Forces a clean build by recompiling all packages,
+    // -CGO_ENABLED=0: Disables CGO to create a fully static binary.
+    //////
+    
+    git clone https://github.com/itz-d0dgy-2nd/ReportForge.git --recurse && cd ReportForge
+    go mod init ReportForge
+    go get gopkg.in/yaml.v3
+    go get github.com/russross/blackfriday/
+    go get github.com/microcosm-cc/bluemonday
+    go get github.com/xuri/excelize/v2
+    go get github.com/chromedp/cdproto/page
+    go get github.com/chromedp/chromedp
+    go mod tidy 
+    GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -C engine -a -trimpath -ldflags="-s -w" -o ../amd64_linux_ReportForge
+    GOOS=darwin GOARCH=amd64 CGO_ENABLED=0 go build -C engine -a -trimpath -ldflags="-s -w" -o ../amd64_darwin_ReportForge
+    GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -C engine -a -trimpath -ldflags="-s -w" -o ../amd64_windows_ReportForge.exe
+    upx --best --lzma amd64_linux_ReportForge
+
+    
 
 # Special Thanks
 
