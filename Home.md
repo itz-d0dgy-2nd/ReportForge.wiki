@@ -62,7 +62,7 @@ There are two ways to generate a report: by running it from the source code or b
     go run engine/main.go --developmentMode
     
 
-# Building 
+# Building a binary
 > [!WARNING]
 > Apparently when building on windows you need to omit  
 > `GOOS=XXX GOARCH=XXX CGO_ENABLED=XXX`
