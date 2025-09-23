@@ -15,7 +15,9 @@ ReportForge is an attempt to develop a high-performance report generation tool b
 
 # Generating a report
 
-There are two ways to generate a report: by running it from the source code or by using one of the precompiled binaries. The following sections explain each method in detail.
+There are two ways to generate a report: by running it from the source code or by using one of the precompiled binaries. The following sections explain each method in detail. 
+
+Note: You can use **ANY** chromium based browser for the print to pdf hook, not just Google Chrome (This is for you [@SHELLTHIEF](https://github.com/SHELLTHIEF)) 🙂 
 
 ### Precomipled Binaries
 
