@@ -17,7 +17,7 @@ ReportForge is an attempt to develop a high-performance report generation tool b
 
 There are two ways to generate a report: 
 - 1<sup>st</sup> is by using one of the precompiled binaries, which requires only the [ReportForge-Template](https://github.com/itz-d0dgy-2nd/ReportForge-Template)
-- 2<sup>nd</sup> is by running it from the source code, which requires both the [ReportForge-Engine](https://github.com/itz-d0dgy-2nd/ReportForge) and [ReportForge-Template](https://github.com/itz-d0dgy-2nd/ReportForge-Template). When building a report via source please use the `-developmentMode` flag as the report itself is a submodule
+- 2<sup>nd</sup> is by running it from the source code, which requires both [ReportForge](https://github.com/itz-d0dgy-2nd/ReportForge) and [ReportForge-Template](https://github.com/itz-d0dgy-2nd/ReportForge-Template). When building a report via source please use the `-developmentMode` flag as the report itself is a submodule
 
 The following sections explain each method in detail. 
 
