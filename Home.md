@@ -26,29 +26,52 @@ The following sections explain each method in detail.
     //////
     // Linux
     //////
-    git clone https://github.com/itz-d0dgy-2nd/ReportForge-Template && cd ReportForge-Template
+    wget $(curl -s https://api.github.com/repos/itz-d0dgy-2nd/ReportForge-Template/releases | grep "zipball_url" | head -n 1 | cut -d '"' -f 4) -O template.zip
+    unzip -q template.zip -d ReportForge-Template
+    top_folder=$(find ReportForge-Template -mindepth 1 -maxdepth 1 -type d)
+    mv "$top_folder"/* ReportForge-Template/
+    rm -rf "$top_folder"
+    cd ReportForge-Template
+    
     wget $(curl -s https://api.github.com/repos/itz-d0dgy-2nd/ReportForge/releases | grep "browser_download_url" | grep "linux" | head -n 1 | cut -d '"' -f 4)
     chmod +x amd64_linux_ReportForge
     ./amd64_linux_ReportForge
-    
+
     //////
     // Darwin
     //////
-    git clone https://github.com/itz-d0dgy-2nd/ReportForge-Template && cd ReportForge-Template
+    wget $(curl -s https://api.github.com/repos/itz-d0dgy-2nd/ReportForge-Template/releases | grep "zipball_url" | head -n 1 | cut -d '"' -f 4) -O template.zip
+    unzip -q template.zip -d ReportForge-Template
+    top_folder=$(find ReportForge-Template -mindepth 1 -maxdepth 1 -type d)
+    mv "$top_folder"/* ReportForge-Template/
+    rm -rf "$top_folder"
+    cd ReportForge-Template
+
     wget $(curl -s https://api.github.com/repos/itz-d0dgy-2nd/ReportForge/releases | grep "browser_download_url" | grep "darwin" | head -n 1 | cut -d '"' -f 4)
-    chmod +x amd64_linux_ReportForge
+    chmod +x amd64_darwin_ReportForge
     ./amd64_darwin_ReportForge
 
     //////
     // Windows
     //////
-    git clone https://github.com/itz-d0dgy-2nd/ReportForge-Template && cd ReportForge-Template
+    Invoke-WebRequest -Uri (Invoke-RestMethod -Uri "https://api.github.com/repos/itz-d0dgy-2nd/ReportForge-Template/releases")[0].zipball_url -OutFile template.zip
+    Expand-Archive -Path template.zip -DestinationPath ReportForge-Template -Force
+    
+    $topFolder = Get-ChildItem ReportForge-Template | Where-Object {$_.PSIsContainer} | Select-Object -First 1
+    if ($topFolder -and (Test-Path $topFolder.FullName)) {
+      Get-ChildItem -Path $topFolder.FullName | ForEach-Object { Move-Item $_.FullName -Destination ReportForge-Template }
+      Remove-Item -Recurse -Force $topFolder
+    }
+    
+    Remove-Item -Force template.zip
+    Set-Location ReportForge-Template
+    
     Invoke-WebRequest -Uri (
-        Invoke-RestMethod -Uri "https://api.github.com/repos/itz-d0dgy-2nd/ReportForge/releases" |
-        ForEach-Object { $_.assets } |
-        ForEach-Object { $_ } |
-        Where-Object { $_.browser_download_url -like "*windows*" } |
-        Select-Object -First 1 -ExpandProperty browser_download_url
+      Invoke-RestMethod -Uri "https://api.github.com/repos/itz-d0dgy-2nd/ReportForge/releases" |
+      ForEach-Object { $_.assets } |
+      ForEach-Object { $_ } |
+      Where-Object { $_.browser_download_url -like "*windows*" } |
+      Select-Object -First 1 -ExpandProperty browser_download_url
     ) -OutFile "amd64_windows_ReportForge.exe"
     ./amd64_windows_ReportForge.exe
 
