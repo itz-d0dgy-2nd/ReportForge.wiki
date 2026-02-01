@@ -21,33 +21,16 @@ There are two ways to generate a report:
 
 The following sections explain each method in detail. 
 
-### Download The Precomipled Binaries
+### Download The Precomipled Linux / Darwin Binaries 
 ```
-//////
-// Linux / Darwin
-//////
-curl -sL $(curl -s https://api.github.com/repos/itz-d0dgy-2nd/ReportForge-Template/releases | grep "zipball_url" | head -n 1 | cut -d '"' -f 4) -o template.zip
-unzip -q template.zip -d ReportForge-Template
-    
-top_folder=$(find ReportForge-Template -mindepth 1 -maxdepth 1 -type d)
-if [ -n "$top_folder" ] && [ -d "$top_folder" ]; then
-  mv "$top_folder"/* "$top_folder"/.* ReportForge-Template/ 2>/dev/null || true
-  rm -rf "$top_folder"
-fi
-
-rm -f template.zip
-rm -rf ReportForge-Template/.github
-rm -f ReportForge-Template/.gitignore
-rm -f ReportForge-Template/LICENSE.md
-rm -f ReportForge-Template/README.md
-    
+git clone --branch "$(curl -s https://api.github.com/repos/itz-d0dgy-2nd/ReportForge-Template/tags | jq -r '.[0].name')" --depth 1 https://github.com/itz-d0dgy-2nd/ReportForge-Template.git
 cd ReportForge-Template
-    
 curl -sLO $(curl -s https://api.github.com/repos/itz-d0dgy-2nd/ReportForge/releases | grep "browser_download_url" | grep -i "$(uname -s)" | head -n 1 | cut -d '"' -f 4)
 chmod +x amd64_*_ReportForge
 ./amd64_*_ReportForge
 ```
 
+### Download The Precomipled Windows Binaries 
 ```
 //////
 // Windows
