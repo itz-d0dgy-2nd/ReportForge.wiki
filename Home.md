@@ -6,6 +6,9 @@
 
 ReportForge is an attempt to develop a high-performance report generation tool built with Go, designed for speed, efficiency, and flexibility. Using HTML and CSS for templating, it enables fully customisable, visually stunning reports that can be exported to PDF. 
 
+> [!WARNING]
+> This WIKI is quite out of date, as the project goes through changes, and additional features... and honestly writing documentation is hard, let alone good documentation that someone may find useful. For that I am sorry 😂, please be patient, I will get to it soon™.
+
 # Features 
 
 - **Customisable Templates**: Create a report template to match your needs.
