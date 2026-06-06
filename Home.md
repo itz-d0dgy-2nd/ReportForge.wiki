@@ -17,61 +17,21 @@ ReportForge is an attempt to develop a high-performance report generation tool b
 - **User-Friendly**: Simple command-line interface for easy interaction, and GitHub worker as an added bonus!
 
 # Generating a report
+### Running from a pre-compiled binary
 
-There are two ways to generate a report: 
-- 1<sup>st</sup> is by using one of the precompiled binaries, which requires only the [ReportForge-Template](https://github.com/itz-d0dgy-2nd/ReportForge-Template)
-- 2<sup>nd</sup> is by running it from the source code, which requires both [ReportForge](https://github.com/itz-d0dgy-2nd/ReportForge) and [ReportForge-Template](https://github.com/itz-d0dgy-2nd/ReportForge-Template). When building a report via source please use the `-developmentMode` flag as the report itself is a submodule
-
-The following sections explain each method in detail. 
-
-### Download The Precomipled Linux / Darwin Binaries 
-```
-git clone --branch "$(curl -s https://api.github.com/repos/itz-d0dgy-2nd/ReportForge-Template/tags | jq -r '.[0].name')" --depth 1 https://github.com/itz-d0dgy-2nd/ReportForge-Template.git
-cd ReportForge-Template
-curl -sLO $(curl -s https://api.github.com/repos/itz-d0dgy-2nd/ReportForge/releases | grep "browser_download_url" | grep -i "$(uname -s)" | head -n 1 | cut -d '"' -f 4)
-chmod +x amd64_*_ReportForge
-./amd64_*_ReportForge
-```
-
-### Download The Precomipled Windows Binaries 
-```
-//////
-// Windows
-//////
-Invoke-WebRequest -Uri (
-  Invoke-RestMethod -Uri "https://api.github.com/repos/itz-d0dgy-2nd/ReportForge-Template/releases" |
-  ForEach-Object { $_ } |
-  Select-Object -First 1 -ExpandProperty zipball_url
-) -OutFile template.zip
-Expand-Archive -Path template.zip -DestinationPath ReportForge-Template -Force
-    
-$topFolder = Get-ChildItem ReportForge-Template | Where-Object {$_.PSIsContainer} | Select-Object -First 1
-if ($topFolder -and (Test-Path $topFolder.FullName)) {
-  Get-ChildItem -Path $topFolder.FullName | ForEach-Object { Move-Item $_.FullName -Destination ReportForge-Template }
-  Remove-Item -Recurse -Force $topFolder
-}
-    
-Remove-Item -Force template.zip
-Remove-Item -Force -recurse ReportForge-Template/.github
-Remove-Item -Force ReportForge-Template/.gitignore
-Remove-Item -Force ReportForge-Template/LICENSE.md
-Remove-Item -Force ReportForge-Template/README.md
- 
-Set-Location ReportForge-Template
-      
-Invoke-WebRequest -Uri (
-  Invoke-RestMethod -Uri "https://api.github.com/repos/itz-d0dgy-2nd/ReportForge/releases" |
-  ForEach-Object { $_.assets } |
-  ForEach-Object { $_ } |
-  Where-Object { $_.browser_download_url -like "*windows*" } |
-  Select-Object -First 1 -ExpandProperty browser_download_url
-) -OutFile "amd64_windows_ReportForge.exe"
-./amd64_windows_ReportForge.exe
-```
+1. **Download the binary**:
+   - [ReportForge releases page](https://github.com/itz-d0dgy-2nd/ReportForge/releases).
+2. **Download a report template:**
+   - [Technical Template](https://github.com/itz-d0dgy-2nd/ReportForge-Technical-Template/releases)
+   - [SRA Template](https://github.com/itz-d0dgy-2nd/ReportForge-SRA-Template/releases)
+3. **Extract the template**:
+   - The default expected path is `ReportForge/report`.
+   - If your template is in a different location, use the `-customPath <path>/report/` flag to specify it.
+4. **Build your report** by running amd64_<version>_ReportForge. 
 
 ### Running from source
 
-    git clone https://github.com/itz-d0dgy-2nd/ReportForge --recurse && cd ReportForge
+    git clone https://github.com/itz-d0dgy-2nd/ReportForge && cd ReportForge && git clone https://github.com/itz-d0dgy-2nd/ReportForge-SRA-Template template && mv template/report . && rm -rf template
     go mod init ReportForge
     go get gopkg.in/yaml.v3
     go get github.com/russross/blackfriday/
@@ -80,37 +40,7 @@ Invoke-WebRequest -Uri (
     go get github.com/chromedp/cdproto/page
     go get github.com/chromedp/chromedp
     go mod tidy 
-    go run engine/main.go --developmentMode
-    
-
-# Building a binary
-> [!WARNING]
-> Apparently when building on windows you need to omit  
-> `GOOS=XXX GOARCH=XXX CGO_ENABLED=XXX`
-
-    //////
-    // Build Flags:
-    // -ldflags="-s -w": Strips symbol table, debug info (-s) and DWARF data (-w),
-    // -trimpath: Strips file paths from the binary,
-    // -a: Forces a clean build by recompiling all packages,
-    // -CGO_ENABLED=0: Disables CGO to create a fully static binary.
-    //////
-    
-    git clone https://github.com/itz-d0dgy-2nd/ReportForge.git --recurse && cd ReportForge
-    go mod init ReportForge
-    go get gopkg.in/yaml.v3
-    go get github.com/russross/blackfriday/
-    go get github.com/microcosm-cc/bluemonday
-    go get github.com/xuri/excelize/v2
-    go get github.com/chromedp/cdproto/page
-    go get github.com/chromedp/chromedp
-    go mod tidy 
-    GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -C engine -a -trimpath -ldflags="-s -w" -o ../amd64_linux_ReportForge
-    GOOS=darwin GOARCH=amd64 CGO_ENABLED=0 go build -C engine -a -trimpath -ldflags="-s -w" -o ../amd64_darwin_ReportForge
-    GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -C engine -a -trimpath -ldflags="-s -w" -o ../amd64_windows_ReportForge.exe
-    upx --best --lzma amd64_linux_ReportForge
-
-    
+    go run engine/main.go 
 
 # Special Thanks
 
@@ -125,5 +55,6 @@ The following dependencies are required when using ReportForge:
 - [Excelize](https://github.com/xuri/excelize/v2)
 - [ChromeDP cdproto](https://github.com/chromedp/cdproto/page)
 - [ChromeDP chromdp](https://github.com/chromedp/chromedp)
+- [fsnotify](https://github.com/fsnotify/fsnotify)
 
 For dependency licencing information please click [here](https://github.com/itz-d0dgy-2nd/ReportForge/wiki/Licencing)  
